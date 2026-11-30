@@ -33,3 +33,5 @@ use the editor.
 - Complaints live in the public `complaints` table (anon select/insert, no auth) — demo app with public submission.
 - Repeat detection, root causes and recommendations are computed client-side in src/lib/complaints.ts (keyword-overlap clustering within same category+location); keep pages reading from it so all views agree. Tests in src/test/complaints.test.ts.
 - App is dark-only (dark values live in :root; no `dark` class).
+
+- Category donut lives in src/components/CategoryDonut.tsx; its colours are --donut-* tokens in styles.css (keeps chart palette separate from theme chart tokens).

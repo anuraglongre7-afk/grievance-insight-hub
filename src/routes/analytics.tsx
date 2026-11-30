@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CategoryDonut } from "@/components/CategoryDonut";
 import { PageHeader, Panel, pageHead } from "@/components/AppShell";
 import { clusterComplaints, complaintsQuery, countBy } from "@/lib/complaints";
 
@@ -10,7 +11,6 @@ export const Route = createFileRoute("/analytics")({
   component: Analytics,
 });
 
-const COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--primary-glow)", "var(--muted-foreground)"];
 const tip = { contentStyle: { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--popover-foreground)" } };
 const axis = { stroke: "var(--muted-foreground)", fontSize: 12 };
 
@@ -24,20 +24,7 @@ function Analytics() {
       <PageHeader title="Analytics" subtitle="Where complaints come from and what keeps recurring" />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel>
-          <h2 className="mb-4 font-semibold">Complaints by category</h2>
-          <div className="h-72">
-            <ResponsiveContainer>
-              <PieChart>
-                <Pie data={byCat} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={2} label={{ fill: "var(--foreground)", fontSize: 12 }}>
-                  {byCat.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} stroke="var(--card)" />)}
-                </Pie>
-                <Tooltip {...tip} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-3 text-xs">
-            {byCat.map((c, i) => <span key={c.name} className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />{c.name}</span>)}
-          </div>
+          <CategoryDonut data={byCat} />
         </Panel>
         <Panel>
           <h2 className="mb-4 font-semibold">Complaints by location</h2>

@@ -106,6 +106,12 @@
   --chart-3: oklch(0.75 0.17 330);
   --chart-4: oklch(0.8 0.15 80);
   --chart-5: oklch(0.72 0.16 160);
+  --donut-purple: oklch(0.66 0.23 295);
+  --donut-cyan: oklch(0.8 0.14 205);
+  --donut-blue: oklch(0.64 0.19 258);
+  --donut-orange: oklch(0.76 0.17 55);
+  --donut-pink: oklch(0.72 0.21 350);
+  --donut-green: oklch(0.76 0.17 155);
   --sidebar: oklch(0.14 0.035 270);
   --sidebar-foreground: oklch(0.9 0.015 270);
   --sidebar-primary: oklch(0.65 0.21 292);
