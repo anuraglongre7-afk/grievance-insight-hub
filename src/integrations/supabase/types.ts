@@ -25,6 +25,7 @@ export type Database = {
           location: string
           status: string
           title: string
+          visibility: string
         }
         Insert: {
           category: string
@@ -36,6 +37,7 @@ export type Database = {
           location: string
           status?: string
           title: string
+          visibility?: string
         }
         Update: {
           category?: string
@@ -47,6 +49,7 @@ export type Database = {
           location?: string
           status?: string
           title?: string
+          visibility?: string
         }
         Relationships: []
       }
