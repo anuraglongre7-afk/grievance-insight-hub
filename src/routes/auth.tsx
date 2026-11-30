@@ -18,15 +18,27 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+
+  async function resend() {
+    const { error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin + "/auth" } });
+    if (error) toast.error(error.message); else toast.success("Confirmation email sent. Open the link, then sign in.");
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     const { error } = mode === "in"
       ? await supabase.auth.signInWithPassword({ email, password })
-      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/admin" } });
+      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth" } });
     setBusy(false);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      if (/not confirmed/i.test(error.message)) {
+        setUnconfirmed(true);
+        toast.error("Please confirm your email first. Check your inbox, or resend the link below.");
+      } else toast.error(error.message);
+      return;
+    }
     if (mode === "up") { toast.success("Account created. Check your email to confirm it, then ask for admin access."); return; }
     navigate({ to: "/admin" });
   }
@@ -46,6 +58,9 @@ function AuthPage() {
           </div>
           <Button type="submit" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Create account"}</Button>
         </form>
+        {unconfirmed && (
+          <Button type="button" variant="outline" className="mt-3 w-full" onClick={resend}>Resend confirmation email</Button>
+        )}
         <button type="button" className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "Need an account? Create one" : "Already have an account? Sign in"}
         </button>

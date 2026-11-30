@@ -19,8 +19,10 @@ function AdminPage() {
     queryKey: ["is-admin"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.user!.id).eq("role", "admin").maybeSingle();
-      return { isAdmin: !!data, email: u.user?.email ?? "" };
+      if (!u.user) throw new Error("Not signed in");
+      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
+      if (error) throw new Error(error.message);
+      return { isAdmin: !!data, email: u.user.email ?? "" };
     },
   });
   const list = useQuery({
@@ -59,6 +61,7 @@ function AdminPage() {
 
   const signOutBtn = <Button variant="outline" onClick={signOut}>Sign out</Button>;
   if (role.isLoading) return <p className="text-muted-foreground">Checking access…</p>;
+  if (role.isError) return <Panel><p className="text-sm text-destructive">Couldn't check admin access: {role.error.message}</p></Panel>;
   if (!role.data?.isAdmin) {
     return (
       <>
