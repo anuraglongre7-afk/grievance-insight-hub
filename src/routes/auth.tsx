@@ -12,7 +12,7 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-function AuthPage() {
+export function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
@@ -28,7 +28,7 @@ function AuthPage() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const { error } = mode === "in"
+    const { data, error } = mode === "in"
       ? await supabase.auth.signInWithPassword({ email, password })
       : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth" } });
     setBusy(false);
@@ -41,7 +41,13 @@ function AuthPage() {
       } else toast.error(error.message);
       return;
     }
-    if (mode === "up") { toast.success("Account created. Confirm your email. It has no admin rights until the app owner grants them."); return; }
+    if (mode === "up") {
+      if (!data.session) {
+        toast.success("Account created. Check your email to finish signing in.");
+        return;
+      }
+      toast.success("Account created. Admin access requires approval from the app owner.");
+    }
     navigate({ to: "/admin" });
   }
 
@@ -63,9 +69,9 @@ function AuthPage() {
         {unconfirmed && (
           <Button type="button" variant="outline" className="mt-3 w-full" onClick={resend}>Resend confirmation email</Button>
         )}
-        <button type="button" className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+        <Button type="button" variant="ghost" className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground" onClick={() => { setMode(mode === "in" ? "up" : "in"); setUnconfirmed(false); }}>
           {mode === "in" ? "Need an account? Create one" : "Already have an account? Sign in"}
-        </button>
+        </Button>
       </Panel>
     </div>
   );
