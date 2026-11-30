@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## GrievanceIQ
+- Complaints live in the public `complaints` table (anon select/insert, no auth) — demo app with public submission.
+- Repeat detection, root causes and recommendations are computed client-side in src/lib/complaints.ts (keyword-overlap clustering within same category+location); keep pages reading from it so all views agree. Tests in src/test/complaints.test.ts.
+- App is dark-only (dark values live in :root; no `dark` class).
