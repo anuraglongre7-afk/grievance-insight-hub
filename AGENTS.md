@@ -36,3 +36,4 @@ use the editor.
 
 - Category donut lives in src/components/CategoryDonut.tsx; its colours are --donut-* tokens in styles.css (keeps chart palette separate from theme chart tokens).
 - Admins: roles in public.user_roles + has_role(); only admins UPDATE/DELETE complaints and see visibility='internal' rows (RLS-enforced). Admin UI at /admin under _authenticated; grant admin by inserting into user_roles. Public views query visibility='public' only.
+- Admin Panel (/admin) has Overview, Complaints (search/filter/details, status, department, visibility) and Intelligence tabs; authorization is enforced by RLS + has_role, never client checks alone. Sign-up never grants roles.

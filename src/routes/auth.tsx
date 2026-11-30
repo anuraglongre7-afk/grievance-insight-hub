@@ -36,16 +36,18 @@ function AuthPage() {
       if (/not confirmed/i.test(error.message)) {
         setUnconfirmed(true);
         toast.error("Please confirm your email first. Check your inbox, or resend the link below.");
+      } else if (/invalid login credentials/i.test(error.message)) {
+        toast.error("Incorrect email or password.");
       } else toast.error(error.message);
       return;
     }
-    if (mode === "up") { toast.success("Account created. Check your email to confirm it, then ask for admin access."); return; }
+    if (mode === "up") { toast.success("Account created. Confirm your email. It has no admin rights until the app owner grants them."); return; }
     navigate({ to: "/admin" });
   }
 
   return (
     <div className="mx-auto max-w-md">
-      <PageHeader title={mode === "in" ? "Admin sign in" : "Create admin account"} subtitle="Visitors don't need an account. Sign-in is only for complaint managers." />
+      <PageHeader title={mode === "in" ? "Admin sign in" : "Request staff account"} subtitle="Visitors don't need an account. Sign-in is only for complaint managers." />
       <Panel>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
