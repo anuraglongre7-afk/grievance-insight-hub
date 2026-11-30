@@ -15,6 +15,13 @@
       "when": 1796040769286,
       "tag": "0001_restrict_complaint_public_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796041149907,
+      "tag": "0002_admin_roles_manage_complaints",
+      "breakpoints": true
     }
   ]
 }

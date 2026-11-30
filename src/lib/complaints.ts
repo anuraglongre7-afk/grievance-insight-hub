@@ -11,7 +11,10 @@ export type Complaint = {
   complaint_date: string;
   status: string;
   created_at: string;
+  visibility?: string;
 };
+
+export const STATUSES = ["Pending", "In Progress", "Resolved"];
 
 export const CATEGORIES = ["Electricity", "Water Supply", "Sanitation", "Roads", "Healthcare", "Transport", "Administration"];
 export const DEPARTMENTS = ["Public Works", "Power Distribution", "Water Board", "Municipal Sanitation", "Health Department", "Transport Department", "Social Welfare", "Citizen Services"];
@@ -19,7 +22,7 @@ export const DEPARTMENTS = ["Public Works", "Power Distribution", "Water Board",
 export const complaintsQuery = queryOptions({
   queryKey: ["complaints"],
   queryFn: async (): Promise<Complaint[]> => {
-    const { data, error } = await supabase.from("complaints").select("*").order("complaint_date", { ascending: false });
+    const { data, error } = await supabase.from("complaints").select("*").eq("visibility", "public").order("complaint_date", { ascending: false });
     if (error) throw new Error(error.message);
     return data;
   },

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { BarChart3, Brain, FileSearch, LayoutDashboard, ListChecks, PlusCircle, ShieldCheck } from "lucide-react";
+import { BarChart3, Brain, FileSearch, LayoutDashboard, ListChecks, Lock, PlusCircle, ShieldCheck } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -10,6 +10,7 @@ const NAV = [
   { to: "/root-causes", label: "Root Causes", icon: FileSearch },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/prevention", label: "Prevention", icon: ShieldCheck },
+  { to: "/admin", label: "Admin", icon: Lock },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
