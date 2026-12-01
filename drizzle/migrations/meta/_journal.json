@@ -22,6 +22,13 @@
       "when": 1796041149907,
       "tag": "0002_admin_roles_manage_complaints",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796108068322,
+      "tag": "0003_has_role_caller_only",
+      "breakpoints": true
     }
   ]
 }
